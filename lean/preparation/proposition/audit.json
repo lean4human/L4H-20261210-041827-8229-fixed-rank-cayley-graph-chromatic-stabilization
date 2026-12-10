@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Raise the threshold to max(1, m₀) when translating in either direction. This keeps the required universal implication on a subset of the original eventual range and makes every compared row count positive.",
+      "clause": "fixed-column-count-and-uniform-threshold",
+      "conclusion": "The tail bound fixes the scope of the implication χ(X) = 3 under the three graph and row premises for that same matrix.",
+      "definitions": "Matrix (Fin m) (Fin r) ℤ is the set of all integer arrays of that shape. The paper calls the column count r the rank.",
+      "dependencies": "The quantifiers and order use natural arithmetic and Mathlib finite matrix indices. Their interpretation comes from Conjecture 1.2 and the paper’s rank convention.",
+      "hypotheses": "Positivity restricts the column count and the source row dimension. The size bound is inclusive. Column independence and finite quotient size play no role.",
+      "nonvacuity": "Arbitrarily large natural m are available at each positive r. The cited cofinal family at r = 3 also realizes all three premises in any tail.",
+      "quantifiers": "The quantifier order is ∀ positive r, ∃ m₀, ∀ m ≥ m₀, ∀ M of shape m by r. A single threshold is chosen before both the row count and the matrix.",
+      "scope_and_credit": "Conjecture 1.2 on p. 3 gives the all-r claim. Theorem 1.1 on p. 2 and Theorem 1.9 on p. 5 address two columns and one column, respectively.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dependent or zero columns still define a subgroup, and the quotient has the zero coset even when the column span is trivial or is the entire ambient group.",
+      "clause": "integer-column-span-and-quotient",
+      "conclusion": "The vertex group of the standardized Cayley graph is ℤ^m modulo that same subgroup, as expressed by Vertex M.",
+      "definitions": "Multiplying an integer column coefficient vector by M produces a column combination. The range, viewed as an additive subgroup, is H_M.",
+      "dependencies": "Matrix.mulVecLin, its range and the Mathlib additive quotient implement the correspondence in the construction on paper p. 3.",
+      "hypotheses": "Taking the quotient needs only the integer matrix and its additive column subgroup. The three premises do not enter the construction.",
+      "nonvacuity": "The additive quotient contains the zero coset for every M and may have more vertices. The registered family produces graphs of this very quotient type.",
+      "quantifiers": "The span and quotient are defined for every M under the outer quantifiers. Their definitions range over every integer coefficient vector.",
+      "scope_and_credit": "The construction is attributed to §1.2 of Krebs and Leyva’s preprint, which refers to Cervantes and Krebs for further details.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated or opposite coordinate cosets collapse under set semantics. When a coset is zero the source has loops, which the explicit HasLoops predicate records.",
+      "clause": "signed-coordinate-cayley-graph",
+      "conclusion": "On the loopless branch, SimpleGraph.addCayley on these generators has the adjacency relation of the paper’s standardized graph.",
+      "definitions": "Pi.single i 1 is the unit basis vector, the quotient map gives its coset, and s = e ∨ s = -e collects the positive and negative generators.",
+      "dependencies": "The additive quotient map, Pi.single, and SimpleGraph.addCayley implement the quotient and signed basis construction of §1.2.",
+      "hypotheses": "The construction adds one generator coset and its negative for each row coordinate. It permits coincident cosets and allows zero as a generator for the separate loop test.",
+      "nonvacuity": "For positive dimensions the coordinate list exists, and the fixed counterexample family uses nonzero signed generators and four distinct pairwise adjacent vertices.",
+      "quantifiers": "Every coordinate is included by ranging over Fin m. The paper’s indices 1 through m correspond to the same coordinate list with Lean’s zero-based labels.",
+      "scope_and_credit": "The standardized graph is from Krebs and Leyva’s §1.2 on p. 3. The graph construction is used throughout Conjecture 1.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rows may contain zero entries or repeat one another. The requirement is at least one nonzero entry in each row, with no bound on its magnitude.",
+      "clause": "no-zero-rows",
+      "conclusion": "This is a premise of the implication to chromatic number three. A matrix with an all-zero row does not have to satisfy the conjectural conclusion.",
+      "definitions": "A zero row has all entries equal to zero, as stated in §1.1.2. Its exclusion is the existence of a nonzero entry in each row.",
+      "dependencies": "This premise uses only integer comparison and the finite row and column index types. Its source definition appears on p. 2.",
+      "hypotheses": "The condition is applied to the chosen M, and the same M supplies the graph for the nonbipartite and loopless premises.",
+      "nonvacuity": "The pinned result’s cofinal counterexamples explicitly satisfy the universal row predicate for the same matrices used for the graph properties.",
+      "quantifiers": "The row index is universally quantified, followed by an existential column index that may depend on the row.",
+      "scope_and_credit": "Krebs and Leyva include the condition in Conjecture 1.2 on p. 3. Their zero-row deletion result in Lemma 1.7 is separate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A loop excludes a bipartition in the source convention. The conjunction inside IsBipartite preserves this convention even though SimpleGraph stores only loop-free adjacency.",
+      "clause": "nonbipartite-graph",
+      "conclusion": "The absence of a proper coloring with two colors is a premise for the exact chromatic-number conclusion, with looplessness still required.",
+      "definitions": "A bipartition of a loopless graph is equivalent to a proper two-coloring, represented here by Mathlib’s IsBipartite for the Cayley graph.",
+      "dependencies": "Mathlib’s SimpleGraph.IsBipartite and the explicit HasLoops predicate encode the partition convention of §1.1.2, p. 2.",
+      "hypotheses": "The target separately requires ¬ IsBipartite M and ¬ HasLoops M. With no loops the first condition is precisely the negation of proper two-colorability.",
+      "nonvacuity": "The fixed three-column counterexamples contain a four-clique, forcing nonbipartiteness for the same graphs that meet the loop and row premises.",
+      "quantifiers": "Nonbipartiteness is a property of the entire X associated with each M. A proper two-coloring would assign a color to every vertex.",
+      "scope_and_credit": "Krebs and Leyva provide the convention and the hypothesis. The later TrureTuring disproof supplies nonbipartite witnesses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is its own additive inverse, so a negative coordinate coset is zero exactly when its positive coset is zero. Looped graphs remain outside the implication’s active premises.",
+      "clause": "loopless-graph",
+      "conclusion": "On this premise the simple Cayley graph suffices to evaluate the source chromatic number because the source graph has no loops.",
+      "definitions": "A Cayley graph has a loop exactly when the identity is a generator. A coordinate coset equals zero exactly when its basis vector belongs to the integer column span.",
+      "dependencies": "The graph definition in §1.2 and Lemma 1.3 on p. 4 justify the identity test. The quotient map implements membership in the column span.",
+      "hypotheses": "The antecedent uses ¬ HasLoops M as its own premise in addition to the negation of bipartiteness and the row condition.",
+      "nonvacuity": "The cofinal rank-three witnesses in the fixed Lean source satisfy ¬ HasLoops M for their actual signed-coordinate quotient.",
+      "quantifiers": "The source excludes zero for every coordinate coset. The Lean premise negates occurrence of zero anywhere in the signed set.",
+      "scope_and_credit": "The loop convention is given by Krebs and Leyva in §1.1.2 and Lemma 1.3, and the conjecture explicitly requires looplessness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Looped graphs are assigned infinity separately and cannot meet the premises. A lower bound of four on an admitted graph also contradicts equality to the finite value three.",
+      "clause": "chromatic-number-equals-three",
+      "conclusion": "The registered target asserts χ(X) = 3. The fixed upstream theorem supplies the negation of the full uniform claim.",
+      "definitions": "For a loopless graph, Lean uses the extended natural-valued Mathlib chromatic number. Equality to three says there is a proper coloring with three colors and that fewer colors do not suffice.",
+      "dependencies": "The definition uses Mathlib’s chromaticNumber and assigns the top element for source graphs with loops, following §1.1.2 on p. 2.",
+      "hypotheses": "The equality is the consequent after the nonzero-row, nonbipartite and loopless conditions. The last condition selects the loopless branch of chromaticNumber.",
+      "nonvacuity": "At three columns the cofinal counterexamples instantiate all hypotheses simultaneously and have chromatic number at least four, falsifying the requested equality in every tail.",
+      "quantifiers": "The equality is required for each matrix at each row count in the uniform tail whenever all three premises hold.",
+      "scope_and_credit": "The equality and its quantifier scope are the authors’ Conjecture 1.2. TrureTuring’s KrebsC12Settlement.result is the separately cited formal disproof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "26018f7044b9a865fc038d83a378d6e98e0b2afa26c2ec7cfaf8bc5bd17a46b8",
+  "repository": "lean4human/L4H-20261210-041827-8229-fixed-rank-cayley-graph-chromatic-stabilization",
+  "reviewer_operation": "site-review-gGBZqd5AcEZBlLEO2NZHmu9R1un_bv8beUmZA44TQAs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete Conjecture 1.2 on printed and PDF p. 3 quantifies a positive column count, a uniform threshold for the row count, and all integer matrices of the indicated shape. The frozen README and Lean target both use the quotient by the integer columns with signed coordinate generators and require no zero rows, nonbipartiteness and looplessness before concluding chromatic number exactly three. Section 1.1.2, §1.2 and Lemma 1.3 fix the conventions. A threshold can be raised to one in either direction. The degree-six circulant formula in the preceding paragraph concerns a separate class of graphs. Theorems 1.1 and 1.9 address two and one columns, respectively. The fixed TrureTuring declaration negates the full conjecture.",
+  "source_digest": "3f8918cb1cf44bfaebe9728f010068a997de06224bc95374f0a4dd1c54b08a54",
+  "target_id": "proposition"
+}
